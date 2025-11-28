@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সূরা স্টাডি জার্নাল</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f5f5f0;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .serif-title {
+            font-family: 'Noto Serif Bengali', serif;
+        }
+        .journal-card {
+            background-color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+        .journal-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .islamic-border {
+            border: 2px solid #10b981;
+            border-radius: 8px;
+            padding: 4px;
+            position: relative;
+        }
+        .islamic-border::before {
+            content: '';
+            position: absolute;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
+            border: 1px solid #059669;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        textarea {
+            resize: vertical;
+            background-image: linear-gradient(transparent, transparent 31px, #e5e7eb 31px, #e5e7eb 32px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            padding-top: 8px;
+        }
+        @media print {
+            .no-print { display: none; }
+            body { background: white; }
+            .journal-card { box-shadow: none; }
+            textarea { border: none; resize: none; }
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen p-4 md:p-8">
+
+    <!-- Header & Controls -->
+    <div class="max-w-4xl mx-auto mb-8 flex flex-col md:flex-row justify-between items-center gap-4 no-print">
+        <h1 class="text-3xl font-bold text-emerald-800 serif-title">কুরআন স্টাডি জার্নাল</h1>
+        <div class="flex gap-2">
+            <button onclick="saveData()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded shadow flex items-center gap-2 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H9.5a1 1 0 0 0-1 1v7.293l2.646-2.647a.5.5 0 0 1 .708.708l-3.5 3.5a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L7.5 9.293V2a2 2 0 0 1 2-2H14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h2.5a.5.5 0 0 1 0 1H2z"/></svg>
+                সেভ করুন
+            </button>
+            <button onclick="window.print()" class="bg-stone-600 hover:bg-stone-700 text-white px-4 py-2 rounded shadow flex items-center gap-2 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 9a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2z"/></svg>
+                প্রিন্ট / PDF
+            </button>
+            <button onclick="clearData()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded shadow transition">
+                মুছুন
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Journal Area -->
+    <div id="journal-content" class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-lg shadow-xl border-t-8 border-emerald-600">
+        
+        <!-- Bismillah -->
+        <div class="text-center mb-10">
+            <p class="text-2xl text-emerald-800 serif-title">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        </div>
+
+        <!-- Section 1: Header Info -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="md:col-span-2">
+                <label class="block text-emerald-700 font-bold mb-2">১. সূরার নাম</label>
+                <input type="text" id="q1" class="w-full text-xl font-bold border-b-2 border-emerald-200 focus:border-emerald-600 outline-none p-2 bg-transparent placeholder-gray-300" placeholder="যেমন: সূরা আল-ফাতিহা">
+            </div>
+            <div>
+                <label class="block text-emerald-700 font-bold mb-2">তারিখ</label>
+                <input type="date" id="date" class="w-full border-b-2 border-emerald-200 focus:border-emerald-600 outline-none p-2 bg-transparent">
+            </div>
+        </div>
+
+        <!-- Section 2: Theme -->
+        <div class="mb-8 journal-card p-4 rounded border-l-4 border-emerald-500">
+            <label class="block text-emerald-800 font-bold text-lg mb-2">২. সূরার কেন্দ্রীয় থিম (১–২ লাইন)</label>
+            <textarea id="q2" rows="2" class="w-full bg-transparent border-none focus:ring-0 text-gray-700 text-lg" placeholder="এই সূরার মূল প্রতিপাদ্য বিষয় কী?"></textarea>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            
+            <!-- Section 3 -->
+            <div class="journal-card p-4 rounded bg-stone-50">
+                <label class="block text-emerald-700 font-bold mb-2">৩. প্রধান বিষয়বস্তু / থিম্যাটিক ব্লক</label>
+                <textarea id="q3" rows="6" class="w-full bg-transparent border border-stone-200 rounded p-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none" placeholder="সূরার বিভিন্ন অংশের আলোচ্য বিষয়..."></textarea>
+            </div>
+
+            <!-- Section 4 -->
+            <div class="journal-card p-4 rounded bg-stone-50">
+                <label class="block text-emerald-700 font-bold mb-2">৪. গুরুত্বপূর্ণ আরবি শব্দ ও রুট (Root Analysis)</label>
+                <textarea id="q4" rows="6" class="w-full bg-transparent border border-stone-200 rounded p-2 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none" placeholder="শব্দার্থ, মূল শব্দ এবং ব্যুৎপত্তি..."></textarea>
+            </div>
+        </div>
+
+        <!-- Section 5 & 6 & 7: Analysis -->
+        <div class="space-y-6 mb-8">
+            <div class="journal-card p-5 rounded border border-emerald-100">
+                <label class="block text-emerald-700 font-bold mb-2">৫. আয়াতগুলোর মধ্যে সংযোগ (Structural Flow)</label>
+                <textarea id="q5" rows="3" class="w-full bg-transparent border-b border-dashed border-emerald-300 outline-none focus:border-solid" placeholder="শুরু থেকে শেষ পর্যন্ত প্রবাহ কেমন?"></textarea>
+            </div>
+
+            <div class="journal-card p-5 rounded border border-emerald-100">
+                <label class="block text-emerald-700 font-bold mb-2">৬. পুনরাবৃত্তি হওয়া মোটিফ বা ধারণা</label>
+                <textarea id="q6" rows="3" class="w-full bg-transparent border-b border-dashed border-emerald-300 outline-none focus:border-solid" placeholder="কোন কথাগুলো বারবার বলা হয়েছে?"></textarea>
+            </div>
+
+            <div class="journal-card p-5 rounded border border-emerald-100">
+                <label class="block text-emerald-700 font-bold mb-2">৭. ভাষাগত লক্ষণ (Grammar, Rhetoric, Patterns)</label>
+                <textarea id="q7" rows="3" class="w-full bg-transparent border-b border-dashed border-emerald-300 outline-none focus:border-solid" placeholder="ব্যাকরণগত বা আলঙ্কারিক বিশেষত্ব..."></textarea>
+            </div>
+        </div>
+
+        <!-- Section 8: Tadabbur (Highlight) -->
+        <div class="mb-8 p-6 rounded-lg bg-emerald-50 border border-emerald-200 relative">
+            <div class="absolute -top-3 left-6 bg-emerald-600 text-white px-3 py-1 rounded text-sm font-bold">অন্তর দিয়ে অনুধাবন</div>
+            <label class="block text-emerald-800 font-bold text-xl mb-4 mt-2">৮. তাদাব্বুর নোটস — আমার জন্য বার্তা</label>
+            <textarea id="q8" rows="6" class="w-full bg-white rounded-lg p-4 shadow-inner border border-emerald-100 focus:border-emerald-500 outline-none" placeholder="আল্লাহ এই সূরার মাধ্যমে আমাকে ব্যক্তিগতভাবে কী বলছেন?"></textarea>
+        </div>
+
+        <!-- Section 9: Action Plan -->
+        <div class="mb-8">
+            <label class="block text-emerald-700 font-bold text-lg mb-4 border-b border-emerald-200 pb-2">৯. আমার জীবনে প্রয়োগ (Actionable Reflection)</label>
+            <div class="grid grid-cols-1 gap-4">
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1.5 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                    <input type="text" id="act1" class="flex-1 border-b border-gray-200 focus:border-emerald-500 outline-none py-1 bg-transparent" placeholder="কাজ ১">
+                </div>
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1.5 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                    <input type="text" id="act2" class="flex-1 border-b border-gray-200 focus:border-emerald-500 outline-none py-1 bg-transparent" placeholder="কাজ ২">
+                </div>
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" class="mt-1.5 h-5 w-5 text-emerald-600 rounded focus:ring-emerald-500 border-gray-300">
+                    <input type="text" id="act3" class="flex-1 border-b border-gray-200 focus:border-emerald-500 outline-none py-1 bg-transparent" placeholder="কাজ ৩">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 10: Footer / Research -->
+        <div class="bg-gray-50 p-4 rounded border-t-2 border-gray-200">
+            <label class="block text-gray-600 font-bold text-sm mb-2 uppercase tracking-wide">১০. অতিরিক্ত প্রশ্ন / পরবর্তী গবেষণা</label>
+            <textarea id="q10" rows="3" class="w-full bg-transparent text-sm text-gray-600 outline-none" placeholder="কোন বিষয়টি নিয়ে আরও পড়াশোনা করতে হবে?"></textarea>
+        </div>
+
+        <div class="mt-10 text-center text-xs text-gray-400 no-print">
+            <p>Generated for your personal Quran study.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Simple LocalStorage Logic
+        const fields = ['q1', 'date', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'act1', 'act2', 'act3', 'q10'];
+
+        function saveData() {
+            fields.forEach(id => {
+                const val = document.getElementById(id).value;
+                localStorage.setItem('journal_' + id, val);
+            });
+            alert('আপনার নোট সফলভাবে সেভ করা হয়েছে!');
+        }
+
+        function loadData() {
+            fields.forEach(id => {
+                const val = localStorage.getItem('journal_' + id);
+                if (val) document.getElementById(id).value = val;
+            });
+        }
+
+        function clearData() {
+            if(confirm('আপনি কি নিশ্চিত যে সব লেখা মুছে ফেলতে চান?')) {
+                fields.forEach(id => {
+                    localStorage.removeItem('journal_' + id);
+                    document.getElementById(id).value = '';
+                });
+            }
+        }
+
+        // Load data on page load
+        window.onload = loadData;
+    </script>
+</body>
+</html>
